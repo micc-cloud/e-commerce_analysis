@@ -1,0 +1,71 @@
+file: amazon_sale_report_cleaned.csv  bytes: 67,859,396
+columns (22): ['order_id', 'date', 'status', 'fulfilment', 'sales_channel', 'ship_service_level', 'style', 'sku', 'category', 'size', 'asin', 'courier_status', 'qty', 'currency', 'amount', 'ship_city', 'ship_state', 'ship_postal_code', 'ship_country', 'promotion_ids', 'b2b', 'fulfilled_by']
+rows: 128,969  (expected 128,969)
+distinct order_id: 120,378  (expected 120,378)
+date range: 2022-03-31 to 2022-06-29
+sales_channel (lines):
+  'Amazon.in': 128,845
+  'Non-Amazon': 124
+amount: sum INR 78,590,043.30; populated 93.96%
+
+line-level status values (exact strings, case-sensitive):
+  'Shipped': 77,801
+  'Shipped - Delivered to Buyer': 28,769
+  'Cancelled': 18,329
+  'Shipped - Returned to Seller': 1,953
+  'Shipped - Picked Up': 973
+  'Pending': 658
+  'Pending - Waiting for Pick Up': 281
+  'Shipped - Returning to Seller': 145
+  'Shipped - Out for Delivery': 35
+  'Shipped - Rejected by Buyer': 11
+  'Shipping': 8
+  'Shipped - Lost in Transit': 5
+  'Shipped - Damaged': 1
+blank status lines: 0
+
+orders with every observed row 'Cancelled': 17,185  (expected 17,185)
+mixed-status orders (>1 distinct non-empty status): 0  (expected 0)
+orders with no non-empty status at all: 0
+
+orders by single non-Cancelled status (each order counted once):
+  'Shipped': 72,826
+  'Shipped - Delivered to Buyer': 26,566
+  'Shipped - Returned to Seller': 1,851
+  'Shipped - Picked Up': 918
+  'Pending': 584
+  'Pending - Waiting for Pick Up': 262
+  'Shipped - Returning to Seller': 130
+  'Shipped - Out for Delivery': 32
+  'Shipped - Rejected by Buyer': 11
+  'Shipping': 8
+  'Shipped - Lost in Transit': 4
+  'Shipped - Damaged': 1
+
+status table total (detail rows only): 120,378  (expected 120,378)
+in-processing subtotal (Pending + Pending-Waiting + Shipping): 854
+                                order_status  orders  share_pct row_type
+          All observed rows marked Cancelled   17185      14.28   detail
+                      Single status: Shipped   72826      60.50   detail
+ Single status: Shipped - Delivered to Buyer   26566      22.07   detail
+ Single status: Shipped - Returned to Seller    1851       1.54   detail
+          Single status: Shipped - Picked Up     918       0.76   detail
+                      Single status: Pending     584       0.49   detail
+Single status: Pending - Waiting for Pick Up     262       0.22   detail
+Single status: Shipped - Returning to Seller     130       0.11   detail
+   Single status: Shipped - Out for Delivery      32       0.03   detail
+  Single status: Shipped - Rejected by Buyer      11       0.01   detail
+                     Single status: Shipping       8       0.01   detail
+                  快照標記為仍在處理：854 張（小計，不另計入總數）     854       0.71 subtotal
+    Single status: Shipped - Lost in Transit       4       0.00   detail
+            Single status: Shipped - Damaged       1       0.00   detail
+
+cross-category orders (>1 distinct non-empty category): 1,713  (expected 1,713)
+single-category orders: 118,665  (98.58%)
+orders with no non-empty category: 0
+                    category_coverage  orders  share_pct
+                      Single category  118665      98.58
+Cross-category (>1 distinct category)    1713       1.42
+                No non-empty category       0       0.00
+
+ALL PHASE 1 CHECKS PASS

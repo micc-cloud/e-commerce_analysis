@@ -1,0 +1,15 @@
+order_status,orders,share_pct,row_type
+All observed rows marked Cancelled,17185,14.28,detail
+Single status: Shipped,72826,60.5,detail
+Single status: Shipped - Delivered to Buyer,26566,22.07,detail
+Single status: Shipped - Returned to Seller,1851,1.54,detail
+Single status: Shipped - Picked Up,918,0.76,detail
+Single status: Pending,584,0.49,detail
+Single status: Pending - Waiting for Pick Up,262,0.22,detail
+Single status: Shipped - Returning to Seller,130,0.11,detail
+Single status: Shipped - Out for Delivery,32,0.03,detail
+Single status: Shipped - Rejected by Buyer,11,0.01,detail
+Single status: Shipping,8,0.01,detail
+快照標記為仍在處理：854 張（小計，不另計入總數）,854,0.71,subtotal
+Single status: Shipped - Lost in Transit,4,0.0,detail
+Single status: Shipped - Damaged,1,0.0,detail

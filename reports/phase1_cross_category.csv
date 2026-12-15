@@ -1,0 +1,4 @@
+category_coverage,orders,share_pct
+Single category,118665,98.58
+Cross-category (>1 distinct category),1713,1.42
+No non-empty category,0,0.0
